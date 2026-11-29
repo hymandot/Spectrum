@@ -1,0 +1,23 @@
+[package]
+name = "spectrum"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+gui = ["dep:eframe"]
+rtl-sdr = ["spectrum-io/rtl-sdr"]
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+eframe = { version = "0.31.1", optional = true, default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+plotters = { version = "0.3.7", default-features = false, features = ["bitmap_backend", "bitmap_encoder", "svg_backend", "ab_glyph", "line_series"] }
+serde.workspace = true
+serde_json.workspace = true
+spectrum-dsp = { path = "../dsp" }
+spectrum-io = { path = "../io" }
+
+[dev-dependencies]
+tempfile = "3"

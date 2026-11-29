@@ -1,0 +1,16 @@
+[package]
+name = "spectrum-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+rtl-sdr = []
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+spectrum-dsp = { path = "../dsp" }
+
+tempfile = "3"
