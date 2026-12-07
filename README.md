@@ -2,6 +2,8 @@
 
 Spectrum is a software-defined radio and digital signal processing laboratory written in stable Rust. Its default workflow generates deterministic complex baseband samples, models a channel, recovers the simulated signal, and measures receiver performance. It runs on a CPU from the command line or as an interactive egui dashboard.
 
+Maintained by [HymanCodes](https://github.com/hymandot).
+
 ## Run a QPSK experiment
 
 ```sh
