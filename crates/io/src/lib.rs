@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use spectrum_dsp::{validate_rate, validate_samples, Sample, MAX_SAMPLES};
 use std::ffi::OsStr;
 use std::fs::File;
-use std::io::{BufReader, BufWriter, Read, Write};
+use std::io::{BufReader, BufWriter, ErrorKind, Read, Write};
 use std::path::{Path, PathBuf};
 use tempfile::NamedTempFile;
 
@@ -94,10 +94,16 @@ pub fn read_iq(reader: impl Read, format: Format, limit: usize) -> Result<Vec<Sa
     let mut buffer = BufReader::new(reader);
     let mut values = Vec::new();
     let mut record = [0; 8];
-    while values.len() < limit && buffer.read(&mut record[..1])? != 0 {
-        buffer
-            .read_exact(&mut record[1..stride])
-            .context("incomplete IQ sample")?;
+    while values.len() < limit {
+        match buffer.read(&mut record[..stride]) {
+            Ok(0) => break,
+            Ok(count) if count < stride => buffer
+                .read_exact(&mut record[count..stride])
+                .context("incomplete IQ sample")?,
+            Ok(_) => {}
+            Err(error) if error.kind() == ErrorKind::Interrupted => continue,
+            Err(error) => return Err(error.into()),
+        }
         values.push(format.decode(&record[..stride]));
     }
     validate_samples(&values)?;
