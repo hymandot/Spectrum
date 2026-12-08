@@ -1,6 +1,8 @@
 # Spectrum
 
-Spectrum is a software-defined radio and digital signal processing laboratory written in stable Rust. Its default workflow generates deterministic complex baseband samples, models a channel, recovers the simulated signal, and measures receiver performance. It runs on a CPU from the command line or as an interactive egui dashboard.
+[![Spectrum CI](https://github.com/hymandot/Spectrum/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hymandot/Spectrum/actions/workflows/ci.yml)
+
+Spectrum is a Rust laboratory for experimenting with complex baseband signals. Simulate a radio link, change the channel, and see how the receiver's frequency estimate, symbol error, and bit error rate respond. Work from the CLI or the optional egui dashboard. The default experiments run on a CPU and need no radio hardware.
 
 ## Run a QPSK experiment
 
@@ -16,7 +18,7 @@ cargo run --release --locked -- export out/qpsk.sigmf-meta out/qpsk-spectrum.png
 cargo run --release --locked -- export out/qpsk.sigmf-meta out/qpsk-waterfall.svg --plot waterfall
 ```
 
-The simulation reports waveform SNR against the clean channel output, pilot-estimated frequency offset, payload EVM against the mapped symbols, bit errors, BER, and a classification of the equalized symbols. Analysis reopens the capture and can write decoded bits as one binary digit per line. It also reports peak baseband frequency and equal-tail occupied bandwidth. An undefined or infinite metric is represented by JSON `null`. A SigMF export creates a pair and requires a fresh basename.
+This run saves a SigMF recording and a constellation plot. It reports SNR, pilot-estimated frequency offset, error vector magnitude (EVM), and bit error rate. The analysis command reopens the recording, reports peak baseband frequency and occupied bandwidth, and writes decoded bits one per line. Use a fresh basename for each SigMF export. Undefined or infinite metrics appear as JSON `null`.
 
 ## Commands
 
@@ -75,10 +77,10 @@ cargo run --release --locked -- benchmark --size 256 --iterations 100 --referenc
 
 The benchmark commands measure locally. Criterion results depend on CPU, compiler, build profile, frequency scaling, and concurrent load. The benchmark includes input validation and output allocation in FFT/IFFT costs and excludes plan creation from those two measurements.
 
-## Architecture
+## Crate layout
 
 [`crates/dsp/`](crates/dsp) implements transforms, filters, channel models, and receiver metrics. [`crates/io/`](crates/io) reads and writes raw IQ and SigMF recordings. [`crates/app/`](crates/app) provides the CLI, plots, and optional egui dashboard. The default CLI build needs no radio hardware. Set sample rate and format explicitly for raw IQ, or supply a SigMF pair with that metadata.
 
-## Design and license
+See the [design reference](docs/design.md) for spectral normalization, filter design, framing, and metric definitions.
 
-Read [DSP equations, architecture, and limitations](docs/design.md) for spectral normalization, filter design, framing, and metric definitions. Spectrum source is distributed under the [MIT license](LICENSE). The font bundled for headless rendering is distributed under the [SIL Open Font License](crates/app/assets/FONT-LICENSE.txt).
+[MIT license](LICENSE) · [Bundled font license](crates/app/assets/FONT-LICENSE.txt)
