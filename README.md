@@ -75,6 +75,10 @@ cargo run --release --locked -- benchmark --size 256 --iterations 100 --referenc
 
 The benchmark commands measure locally. Criterion results depend on CPU, compiler, build profile, frequency scaling, and concurrent load. The benchmark includes input validation and output allocation in FFT/IFFT costs and excludes plan creation from those two measurements.
 
+## Architecture
+
+[`crates/dsp/`](crates/dsp) implements transforms, filters, channel models, and receiver metrics. [`crates/io/`](crates/io) reads and writes raw IQ and SigMF recordings. [`crates/app/`](crates/app) provides the CLI, plots, and optional egui dashboard. The default CLI build needs no radio hardware. Set sample rate and format explicitly for raw IQ, or supply a SigMF pair with that metadata.
+
 ## Design and license
 
 Read [DSP equations, architecture, and limitations](docs/design.md) for spectral normalization, filter design, framing, and metric definitions. Spectrum source is distributed under the [MIT license](LICENSE). The font bundled for headless rendering is distributed under the [SIL Open Font License](crates/app/assets/FONT-LICENSE.txt).
